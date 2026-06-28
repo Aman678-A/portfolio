@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aman Ali Rana — Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { inter: ['Inter', 'sans-serif'] },
+                }
+            }
+        }
+    </script>
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        html { scroll-behavior: smooth; }
+        body { background: #050505; color: #fff; }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: #2563eb; border-radius: 3px; }
+
+        /* Animations */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideLeft {
+            from { opacity: 0; transform: translateX(-60px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes slideRight {
+            from { opacity: 0; transform: translateX(60px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(59,130,246,0.3); }
+            50% { box-shadow: 0 0 40px rgba(59,130,246,0.6); }
+        }
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        @keyframes blink {
+            50% { border-color: transparent; }
+        }
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @keyframes orbit {
+            from { transform: rotate(0deg) translateX(140px) rotate(0deg); }
+            to { transform: rotate(360deg) translateX(140px) rotate(-360deg); }
+        }
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .animate-fade-up { animation: fadeUp 0.8s ease-out forwards; }
+        .animate-fade-in { animation: fadeIn 1s ease-out forwards; }
+        .animate-slide-left { animation: slideLeft 0.8s ease-out forwards; }
+        .animate-slide-right { animation: slideRight 0.8s ease-out forwards; }
+        .animate-scale-in { animation: scaleIn 0.6s ease-out forwards; }
+        .animate-float { animation: float 6s ease-in-out infinite; }
+
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-400 { animation-delay: 0.4s; }
+        .delay-500 { animation-delay: 0.5s; }
+        .delay-600 { animation-delay: 0.6s; }
+        .delay-700 { animation-delay: 0.7s; }
+        .delay-800 { animation-delay: 0.8s; }
+
+        .hidden-anim { opacity: 0; }
+
+        /* Glass */
+        .glass {
+            background: rgba(255,255,255,0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+        .glass-card {
+            background: rgba(255,255,255,0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.08);
+            transition: all 0.4s cubic-bezier(0.25,0.1,0.25,1);
+        }
+        .glass-card:hover {
+            background: rgba(255,255,255,0.06);
+            border-color: rgba(59,130,246,0.3);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px -10px rgba(0,0,0,0.5), 0 0 30px rgba(59,130,246,0.1);
+        }
+
+        /* Skill bar */
+        .skill-bar-fill {
+            transition: width 1.5s cubic-bezier(0.25,0.1,0.25,1);
+            width: 0%;
+        }
+        .skill-bar-fill.active {
+            /* width set via inline style */
+        }
+
+        /* Gradient text */
+        .gradient-text {
+            background: linear-gradient(135deg, #3b82f6, #60a5fa, #93c5fd, #3b82f6);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient-shift 4s ease infinite;
+        }
+
+        /* Typing effect */
+        .typing-text {
+            display: inline-block;
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 3px solid #3b82f6;
+            animation: typing 3s steps(40) 0.5s forwards, blink 0.7s step-end infinite;
+            width: 0;
+        }
+
+        /* Nav active */
+        .nav-link { position: relative; }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: #3b82f6;
+            transition: all 0.3s;
+            transform: translateX(-50%);
+        }
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+
+        /* Orbit */
+        .orbit-ring {
+            animation: spin-slow 20s linear infinite;
+        }
+        .orbit-dot {
+            animation: orbit 20s linear infinite;
+        }
+
+        /* Blob */
+        .blob {
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        /* Toast */
+        .toast {
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.25,0.1,0.25,1);
+        }
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Mobile menu */
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s cubic-bezier(0.25,0.1,0.25,1);
+        }
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+
+        /* Section divider */
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(59,130,246,0.3), transparent);
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Background Elements -->
+    <div class="fixed inset-0 pointer-events-none z-0">
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl animate-float"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-blue-400/5 rounded-full blur-3xl animate-float" style="animation-delay: -3s;"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-blue-600/3 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="#hero" class="text-xl font-semibold tracking-tight">
+                <span class="gradient-text">A</span><span class="text-white">man</span><span class="text-neutral-500">.</span>
+            </a>
+            <!-- Desktop Nav -->
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#hero" class="nav-link text-sm text-neutral-400 hover:text-white transition-colors">Home</a>
+                <a href="#about" class="nav-link text-sm text-neutral-400 hover:text-white transition-colors">About</a>
+                <a href="#skills" class="nav-link text-sm text-neutral-400 hover:text-white transition-colors">Skills</a>
+                <a href="#services" class="nav-link text-sm text-neutral-400 hover:text-white transition-colors">Services</a>
+                <a href="#projects" class="nav-link text-sm text-neutral-400 hover:text-white transition-colors">Projects</a>
+                <a href="#contact" class="px-5 py-2 bg-blue-600 hover:bg-blue-500 text-white text-sm font-medium rounded-full transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/25">
+                    Hire Me
+                </a>
+            </div>
+            <!-- Mobile Toggle -->
+            <button id="menuToggle" class="md:hidden text-white p-2">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="mobile-menu fixed top-0 right-0 bottom-0 w-72 z-50 glass">
+        <div class="p-6">
+            <button id="menuClose" class="mb-8 text-neutral-400 hover:text-white transition-colors">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+            <div class="flex flex-col gap-6">
+                <a href="#hero" class="mobile-link text-lg text-neutral-300 hover:text-white transition-colors">Home</a>
+                <a href="#about" class="mobile-link text-lg text-neutral-300 hover:text-white transition-colors">About</a>
+                <a href="#skills" class="mobile-link text-lg text-neutral-300 hover:text-white transition-colors">Skills</a>
+                <a href="#services" class="mobile-link text-lg text-neutral-300 hover:text-white transition-colors">Services</a>
+                <a href="#projects" class="mobile-link text-lg text-neutral-300 hover:text-white transition-colors">Projects</a>
+                <a href="#contact" class="mobile-link text-lg text-neutral-300 hover:text-white transition-colors">Contact</a>
+                <a href="#contact" class="mt-4 px-5 py-3 bg-blue-600 text-white text-center font-medium rounded-full">Hire Me</a>
+            </div>
+        </div>
+    </div>
+    <div id="menuOverlay" class="fixed inset-0 bg-black/50 z-40 hidden"></div>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center px-6 pt-16">
+        <div class="max-w-7xl mx-auto w-full grid md:grid-cols-2 gap-12 items-center">
+            <!-- Left Content -->
+            <div class="order-2 md:order-1">
+                <div class="hidden-anim animate-fade-up">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-6">
+                        <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+                        <span class="text-xs text-neutral-400 font-medium tracking-wide uppercase">Available for Work</span>
+                    </div>
+                </div>
+                <h1 class="hidden-anim animate-fade-up delay-100 text-5xl md:text-7xl lg:text-8xl font-medium tracking-tight leading-[0.9] mb-6">
+                    Hi, I'm<br>
+                    <span class="gradient-text">Aman Ali</span><br>
+                    <span class="text-neutral-500">Rana</span>
+                </h1>
+                <div class="hidden-anim animate-fade-up delay-200 mb-8">
+                    <p class="text-neutral-400 text-base md:text-lg font-light leading-relaxed max-w-lg">
+                        A passionate <span class="text-white font-medium">Web Developer</span> & <span class="text-white font-medium">Digital Marketing</span> specialist crafting modern digital experiences that leave a lasting impact.
+                    </p>
+                </div>
+                <div class="hidden-anim animate-fade-up delay-300 flex flex-wrap gap-4 mb-10">
+                    <a href="#contact" class="group inline-flex items-center gap-2 px-7 py-3.5 bg-blue-600 hover:bg-blue-500 text-white text-sm font-medium rounded-full transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/25">
+                        Get in Touch
+                        <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+                    </a>
+                    <a href="#projects" class="inline-flex items-center gap-2 px-7 py-3.5 glass text-white text-sm font-medium rounded-full hover:bg-white/5 transition-all duration-300">
+                        <i data-lucide="play" class="w-4 h-4"></i>
+                        View Work
+                    </a>
+                </div>
+                <!-- Social Links -->
+                <div class="hidden-anim animate-fade-up delay-400 flex items-center gap-4">
+                    <span class="text-xs text-neutral-600 uppercase tracking-widest">Follow</span>
+                    <div class="w-8 h-px bg-neutral-800"></div>
+                    <a href="mailto:ranaamanali350@gmail.com" class="w-10 h-10 rounded-full glass flex items-center justify-center text-neutral-400 hover:text-blue-400 hover:border-blue-500/30 transition-all duration-300">
+                        <i data-lucide="mail" class="w-4 h-4"></i>
+                    </a>
+                    <a href="tel:0312624276" class="w-10 h-10 rounded-full glass flex items-center justify-center text-neutral-400 hover:text-blue-400 hover:border-blue-500/30 transition-all duration-300">
+                        <i data-lucide="phone" class="w-4 h-4"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full glass flex items-center justify-center text-neutral-400 hover:text-blue-400 hover:border-blue-500/30 transition-all duration-300">
+                        <i data-lucide="github" class="w-4 h-4"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full glass flex items-center justify-center text-neutral-400 hover:text-blue-400 hover:border-blue-500/30 transition-all duration-300">
+                        <i data-lucide="instagram" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right - Avatar / Visual -->
+            <div class="order-1 md:order-2 flex justify-center">
+                <div class="relative">
+                    <!-- Orbit rings -->
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="orbit-ring w-72 h-72 rounded-full border border-white/5"></div>
+                    </div>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="orbit-ring w-96 h-96 rounded-full border border-white/[0.03]" style="animation-direction: reverse; animation-duration: 30s;"></div>
+                    </div>
+                    <!-- Orbit dots -->
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="orbit-dot w-3 h-3 bg-blue-500 rounded-full shadow-lg shadow-blue-500/50" style="animation-duration: 20s;"></div>
+                    </div>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="orbit-dot w-2 h-2 bg-blue-300 rounded-full" style="animation-duration: 30s; animation-direction: reverse;"></div>
+                    </div>
+                    <!-- Main blob/avatar -->
+                    <div class="relative w-64 h-64 md:w-80 md:h-80">
+                        <div class="blob absolute inset-0 bg-gradient-to-br from-blue-600/20 to-blue-400/5 border border-blue-500/20"></div>
+                        <div class="absolute inset-4 blob bg-gradient-to-tr from-blue-600/30 to-transparent border border-blue-400/10" style="animation-delay: -2s; animation-duration: 10s;"></div>
+                        <!-- Center content -->
+                        <div class="absolute inset-0 flex flex-col items-center justify-center">
+                            <span class="text-6xl md:text-7xl font-semibold gradient-text">A</span>
+                            <span class="text-xs text-neutral-500 tracking-[0.3em] uppercase mt-2">Developer</span>
+                        </div>
+                    </div>
+                    <!-- Floating badges -->
+                    <div class="absolute -top-4 -right-4 glass px-3 py-2 rounded-xl animate-float" style="animation-delay: -1s;">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="code-2" class="w-4 h-4 text-blue-400"></i>
+                            <span class="text-xs font-medium text-neutral-300">Web Dev</span>
+                        </div>
+                    </div>
+                    <div class="absolute -bottom-4 -left-4 glass px-3 py-2 rounded-xl animate-float" style="animation-delay: -4s;">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="megaphone" class="w-4 h-4 text-green-400"></i>
+                            <span class="text-xs font-medium text-neutral-300">Marketing</span>
+                        </div>
+                    </div>
+                    <div class="absolute top-1/2 -right-8 glass px-3 py-2 rounded-xl animate-float" style="animation-delay: -2s;">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="palette" class="w-4 h-4 text-purple-400"></i>
+                            <span class="text-xs font-medium text-neutral-300">Design</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-fade-in delay-700">
+            <span class="text-[10px] text-neutral-600 uppercase tracking-[0.2em]">Scroll</span>
+            <div class="w-5 h-8 rounded-full border border-neutral-800 flex items-start justify-center p-1">
+                <div class="w-1 h-2 bg-blue-500 rounded-full animate-bounce"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Divider -->
+    <div class="section-divider max-w-7xl mx-auto"></div>
+
+    <!-- ===== ABOUT SECTION ===== -->
+    <section id="about" class="py-24 md:py-32 px-6 relative">
+        <div class="max-w-7xl mx-auto">
+            <!-- Section Header -->
+            <div class="scroll-anim mb-16">
+                <span class="text-[10px] font-medium uppercase tracking-[0.2em] text-blue-400 mb-4 block">About Me</span>
+                <h2 class="text-4xl md:text-5xl font-medium tracking-tight">
+                    Passionate about<br><span class="gradient-text">digital creation</span>
+                </h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-16 items-start">
+                <!-- Left -->
+                <div class="scroll-anim">
+                    <p class="text-neutral-400 font-light leading-relaxed mb-6">
+                        I'm <span class="text-white font-medium">Aman Ali Rana</span>, a self-taught Web Developer and Digital Marketing enthusiast from Pakistan. My journey started with curiosity — I wanted to understand how websites work, and that curiosity turned into a full-blown passion.
+                    </p>
+                    <p class="text-neutral-400 font-light leading-relaxed mb-6">
+                        From building responsive websites from scratch to crafting social media strategies, I bring a unique combination of technical skills and marketing insight. I believe in clean code, creative design, and results-driven marketing.
+                    </p>
+                    <p class="text-neutral-400 font-light leading-relaxed mb-8">
+                        When I'm not coding, you'll find me exploring cybersecurity concepts, editing videos in CapCut, or designing graphics in Photoshop and Canva. I'm always learning, always growing.
+                    </p>
+                    <!-- Quick stats -->
+                    <div class="grid grid-cols-3 gap-6">
+                        <div class="glass-card rounded-2xl p-5 text-center">
+                            <div class="text-2xl md:text-3xl font-semibold text-white mb-1 counter" data-target="10">0</div>
+                            <div class="text-[10px] text-neutral-500 uppercase tracking-wider">Projects</div>
+                        </div>
+                        <div class="glass-card rounded-2xl p-5 text-center">
+                            <div class="text-2xl md:text-3xl font-semibold text-white mb-1 counter" data-target="8">0</div>
+                            <div class="text-[10px] text-neutral-500 uppercase tracking-wider">Skills</div>
+                        </div>
+                        <div class="glass-card rounded-2xl p-5 text-center">
+                            <div class="text-2xl md:text-3xl font-semibold text-white mb-1 counter" data-target="15">0</div>
+                            <div class="text-[10px] text-neutral-500 uppercase tracking-wider">Happy Clients</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right - Info cards -->
+                <div class="space-y-6">
+                    <div class="scroll-anim glass-card rounded-2xl p-6">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-xl bg-blue-500/10 flex items-center justify-center">
+                                <i data-lucide="graduation-cap" class="w-5 h-5 text-blue-400"></i>
+                            </div>
+                            <h3 class="text-lg font-medium">Education</h3>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center py-3 border-b border-white/5">
+                                <div>
+                                    <p class="text-sm font-medium text-white">Intermediate (General Science)</p>
+                                    <p class="text-xs text-neutral-500 mt-1">Completed Intermediate Education</p>
+                                </div>
+                                <span class="text-xs text-blue-400 font-medium px-3 py-1 rounded-full bg-blue-500/10">Passed</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="scroll-anim glass-card rounded-2xl p-6">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-xl bg-green-500/10 flex items-center justify-center">
+                                <i data-lucide="target" class="w-5 h-5 text-green-400"></i>
+                            </div>
+                            <h3 class="text-lg font-medium">What I Do</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-blue-500/10 text-blue-400 border border-blue-500/20">Web Development</span>
+                            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-green-500/10 text-green-400 border border-green-500/20">Digital Marketing</span>
+                            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-purple-500/10 text-purple-400 border border-purple-500/20">Graphic Design</span>
+                            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-yellow-500/10 text-yellow-400 border border-yellow-500/20">Video Editing</span>
+                            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-red-500/10 text-red-400 border border-red-500/20">MS Office</span>
+                            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">Cybersecurity</span>
+                        </div>
+                    </div>
+
+                    <div class="scroll-anim glass-card rounded-2xl p-6">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-xl bg-yellow-500/10 flex items-center justify-center">
+                                <i data-lucide="heart" class="w-5 h-5 text-yellow-400"></i>
+                            </div>
+                            <h3 class="text-lg font-medium">My Approach</h3>
+                        </div>
+                        <p class="text-sm text-neutral-400 font-light leading-relaxed">
+                            I believe in learning by doing. Every project I take on is an opportunity to push boundaries and deliver something exceptional. Quality over quantity — always.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Divider -->
+    <div class="section-divider max-w-7xl mx-auto"></div>
+
+    <!-- ===== SKILLS SECTION ===== -->
+    <section id="skills" class="py-24 md:py-32 px-6 relative">
+        <div class="max-w-7xl mx-auto">
+            <!-- Section Header -->
+            <div class="scroll-anim mb-16 text-center">
+                <span class="text-[10px] font-medium uppercase tracking-[0.2em] text-blue-400 mb-4 block">My Skills</span>
+                <h2 class="text-4xl md:text-5xl font-medium tracking-tight">
+                    Tools & <span class="gradient-text">Technologies</span>
+                </h2>
+            </div>
+
+            <!-- Skill Categories -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Web Development -->
+                <div class="scroll-anim glass-card rounded-2xl p-8">
+                    <div class="w-14 h-14 rounded-2xl bg-blue-500/10 flex items-center justify-center mb-6">
+                        <i data-lucide="code-2" class="w-7 h-7 text-blue-400"></i>
+                    </div>
+                    <h3 class="text-xl font-medium mb-2">Web Development</h3>
+                    <p class="text-sm text-neutral-500 mb-6">Full-stack web development with modern technologies</p>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-1.5">
+                                <span class="text-xs text-neutral-300">HTML / CSS</span>
+                                <span class="text-xs text-blue-400">95%</span>
+                            </div>
+                            <div class="h-1.5 bg-white/5 rounded-full overflow-hidden">
+                                <div class="skill-bar-fill h-full bg-gradient-to-r from-blue-600 to-blue-400 rounded-full" data-width="95%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1.5">
+                                <span class="text-xs text-neutral-300">JavaScript</span>
+                                <span class="text-xs text-blue-400">85%</span>
+                            </div>
+                            <div class="h-1.5 bg-white/5 rounded-full overflow-hidden">
+                                <div class="skill-bar-fill h-full bg-gradient-to-r from-blue-600 to-blue-400 rounded-full" data-width="85%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1.5">
+                                <span class="text-xs text-neutral-300">Responsive Design</span>
+                                <span class="text-xs text-blue-400">90%</span>
+                            </div>
+                            <div class="h-1.5 bg-white/5 rounded-full overflow-hidden">
+                                <div class="skill-bar-fill h-full bg-gradient-to-r from-blue-600 to-blue-400 rounded-full" data-width="90%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Digital Marketing -->
+                <div class="scroll-anim glass-card rounded-2xl p-8">
+                    <div class="w-14 h-14 rounded-2xl bg-green-500/10 flex items-center justify-center mb-6">
+                        <i data-lucide="megaphone" class="w-7 h-7 text-green-400"></i>
+                    </div>
+                    <h3 class="text-xl font-medium mb-2">Digital Marketing</h3>
+                    <p class="text-sm text-neutral-500 mb-6">Strategic marketing for online growth</p>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-1.5">
+                                <span class="text-xs text-neutral-300">SEO Optimization</span>
+                                <span class="text-xs text-green-400">80%</span>
+                            </div>
+                            <div class="h-1.5 bg-white/5 rounded-full overflow-hidden">
+                                <div class="skill-bar-fill h-full bg-gradient-to-r from-green-600 to-green-400 rounded-full" data-width="80%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1.5">
+                                <span class="text-xs text-neutral-300">Social Media Marketing</span>
+                                <span class="text-xs text-green-400">85%</span>
+                            </div>
+                            <div class="h-1.5 bg-white/5 rounded-full overflow-hidden">
+                                <div class="skill-bar-fill h-full bg-gradient-to-r from-green-600 to-green-400 rounded-full" data-width="85%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1.5">
+                                <span class="text-xs text-neutral-300">Content Strategy</span>
+                                <span class="text-xs text-green-400">75%</span>
+                            </div>
+                            <div class="h-1.5 bg-white/5 rounded-full overflow-hidden">
+                                <div class="skill-bar-fill h-full bg-gradient-to-r from-green-600 to-green-400 rounded-full" data-width="75%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Design & Editing -->
+                <div class="scroll-anim glass-card rounded-2xl p-8">
+                    <div class="w-14 h-14 rounded-2xl bg-purple-500/10 flex items-center justify-center mb-6">
+                        <i data-lucide="palette" class="w-7 h-7 text-purple-400"></i>
+                    </div>
+                    <h3 class="text-xl font-medium mb-2">Design & Editing</h3>
+                    <p class="text-sm text-neutral-500 mb-6">Creative design and video editing tools</p>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-1.5">
+                                <span class="text-xs text-neutral-300">Adobe Photoshop</span>
+                                <span class="text-xs text-purple-400">80%</span>
+                            </div>
+                            <div class="h-1.5 bg-white/5 rounded-full overflow-hidden">
+                                <div class="skill-bar-fill h-full bg-gradient-to-r from-purple-600 to-purple-400 rounded-full" data-width="80%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1.5">
+                                <span class="text-xs text-neutral-300">Canva</span>
+                                <span class="text-xs text-purple-400">90%</span>
+                            </div>
+                            <div class="h-1.5 bg-white/5 rounded-full overflow-hidden">
+                                <div class="skill-bar-fill h-full bg-gradient-to-r from-purple-600 to-purple-400 rounded-full" data-width="90%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1.5">
+                                <span class="text-xs text-neutral-300">CapCut</span>
+                                <span class="text-xs text-purple-400">85%</span>
+                            </div>
+                            <div class="h-1.5 bg-white/5 rounded-full overflow-hidden">
+                                <div class="skill-bar-fill h-full bg-gradient-to-r from-purple-600 to-purple-400 rounded-full" data-width="85%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Skills Row -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6">
+                <div class="scroll-anim glass-card rounded-2xl p-5 text-center group">
+                    <div class="w-12 h-12 rounded-xl bg-red-500/10 flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform duration-300">
+                        <i data-lucide="shield" class="w-6 h-6 text-red-400"></i>
+                    </div>
+                    <h4 class="text-sm font-medium">Cybersecurity</h4>
+                    <p class="text-[10px] text-neutral-600 mt-1">Ethical Hacking</p>
+                </div>
+                <div class="scroll-anim glass-card rounded-2xl p-5 text-center group">
+                    <div class="w-12 h-12 rounded-xl bg-orange-500/10 flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform duration-300">
+                        <i data-lucide="file-spreadsheet" class="w-6 h-6 text-orange-400"></i>
+                    </div>
+                    <h4 class="text-sm font-medium">MS Office</h4>
+                    <p class="text-[10px] text-neutral-600 mt-1">Word, Excel, PPT</p>
+                </div>
+                <div class="scroll-anim glass-card rounded-2xl p-5 text-center group">
+                    <div class="w-12 h-12 rounded-xl bg-cyan-500/10 flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform duration-300">
+                        <i data-lucide="layout" class="w-6 h-6 text-cyan-400"></i>
+                    </div>
+                    <h4 class="text-sm font-medium">Tailwind CSS</h4>
+                    <p class="text-[10px] text-neutral-600 mt-1">Utility First</p>
+                </div>
+                <div class="scroll-anim glass-card rounded-2xl p-5 text-center group">
+                    <div class="w-12 h-12 rounded-xl bg-pink-500/10 flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform duration-300">
+                        <i data-lucide="figma" class="w-6 h-6 text-pink-400"></i>
+                    </div>
+                    <h4 class="text-sm font-medium">UI/UX Design</h4>
+                    <p class="text-[10px] text-neutral-600 mt-1">User Focused</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Divider -->
+    <div class="section-divider max-w-7xl mx-auto"></div>
+
+    <!-- ===== SERVICES SECTION ===== -->
+    <section id="services" class="py-24 md:py-32 px-6 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="scroll-anim mb-16 text-center">
+                <span class="text-[10px] font-medium uppercase tracking-[0.2em] text-blue-400 mb-4 block">Services</span>
+                <h2 class="text-4xl md:text-5xl font-medium tracking-tight">
+                    What I <span class="gradient-text">Offer</span>
+                </h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Service 1 -->
+                <div class="scroll-anim glass-card rounded-2xl p-8 group">
+                    <div class="w-14 h-14 rounded-2xl bg-blue-500/10 flex items-center justify-center mb-6 group-hover:bg-blue-500/20 transition-colors duration-300">
+                        <i data-lucide="globe" class="w-7 h-7 text-blue-400"></i>
+                    </div>
+                    <h3 class="text-lg font-medium mb-3">Website Development</h3>
+                    <p class="text-sm text-neutral-500 font-light leading-relaxed mb-6">Custom, responsive websites built from scratch using modern technologies. Fast, secure, and SEO-friendly.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-[10px] px-2 py-1 rounded-md bg-white/5 text-neutral-400">HTML5</span>
+                        <span class="text-[10px] px-2 py-1 rounded-md bg-white/5 text-neutral-400">CSS3</span>
+                        <span class="text-[10px] px-2 py-1 rounded-md bg-white/5 text-neutral-400">JavaScript</span>
+                        <span class="text-[10px] px-2 py-1 rounded-md bg-white/5 text-neutral-400">Responsive</span>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="scroll-anim glass-card rounded-2xl p-8 group">
+                    <div class="w-14 h-14 rounded-2xl bg-green-500/10 flex items-center justify-center mb-6 group-hover:bg-green-500/20 transition-colors duration-300">
+                        <i data-lucide="trending-up" class="w-7 h-7 text-green-400"></i>
+                    </div>
+                    <h3 class="text-lg font-medium mb-3">Digital Marketing</h3>
+                    <p class="text-sm text-neutral-500 font-light leading-relaxed mb-6">Strategic digital marketing to boost your online presence, increase traffic, and drive conversions.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-[10px] px-2 py-1 rounded-md bg-white/5 text-neutral-400">SEO</span>
+                        <span class="text-[10px] px-2 py-1 rounded-md bg-white/5 text-neutral-400">Social Media</span>
+                        <span class="text-[10px] px-2 py-1 rounded-md bg-white/5 text-neutral-400">Content</span>
+                        <span class="text-[10px] px-2 py-1 rounded-md bg-white/5 text-neutral-400">Analytics</span>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="scroll-anim glass-card rounded-2xl p-8 group">
+                    <div class="w-14 h-14 rounded-2xl bg-purple-500/10 flex items-center justify-center mb-6 group-hover:bg-purple-500/20 transition-colors duration-300">
+                        <i data-lucide="image" class="w-7 h-7 text-purple-400"></i>
+                    </div>
+                    <h3 class="text-lg font-medium mb-3">Graphic Design</h3>
+                    <p class="text-sm text-neutral-500 font-light leading-relaxed mb-6">Eye-catching designs for social media, branding, and marketing materials using Photoshop and Canva.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-[10px] px-2 py-1 rounded-md bg-white/5 text-neutral-400">Photoshop</span>
+                        <span class="text-[10px] px-2 py-1 rounded-md bg-white/5 text-neutral-400">Canva</span>
+                        <span class="text-[10px] px-2 py-1 rounded-md bg-white/5 text-neutral-400">Branding</span>
+                        <span class="text-[10px] px-2 py-1 rounded-md bg-white/5 text-neutral-400">Social Media</span>
+                    </div>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="scroll-anim glass-card rounded-2xl p-8 group">
+                    <div class="w-14 h-14 rounded-2xl bg-yellow-500/10 flex items-center justify-center mb-6 group-hover:bg-yellow-500/20 transition-colors duration-300">
+                        <i data-lucide="video" class="w-7 h-7 text-yellow-400"></i>
+                    </div>
+                    <h3 class="text-lg font-medium mb-3">Video Editing</h3>
+                    <p class="text-sm text-neutral-500 font-light leading-relaxed mb-6">Professional video editing for reels, shorts, and social media content using CapCut.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-[10px] px-2 py-1 rounded-md bg-white/5 text-neutral-400">CapCut</span>
+                        <span class="text-[10px] px-2 py-1 rounded-md bg-white/5 text-neutral-400">Reels</span>
+                        <span class="text-[10px] px-2 py-1 rounded-md bg-white/5 text-neutral-400">Shorts</span>
+                        <span class="text-[10px] px-2 py-1 rounded-md bg-white/5 text-neutral-400">Transitions</span>
+                    </div>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="scroll-anim glass-card rounded-2xl p-8 group">
+                    <div class="w-14 h-14 rounded-2xl bg-red-500/10 flex items-center justify-center mb-6 group-hover:bg-red-500/20 transition-colors duration-300">
+                        <i data-lucide="shield-check" class="w-7 h-7 text-red-400"></i>
+                    </div>
+                    <h3 class="text-lg font-medium mb-3">Basic Cybersecurity</h3>
+                    <p class="text-sm text-neutral-500 font-light leading-relaxed mb-6">Website security checks, vulnerability assessment, and basic ethical hacking insights.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-[10px] px-2 py-1 rounded-md bg-white/5 text-neutral-400">Security Audit</span>
+                        <span class="text-[10px] px-2 py-1 rounded-md bg-white/5 text-neutral-400">Ethical Hacking</span>
+                    </div>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="scroll-anim glass-card rounded-2xl p-8 group">
+                    <div class="w-14 h-14 rounded-2xl bg-orange-500/10 flex items-center justify-center mb-6 group-hover:bg-orange-500/20 transition-colors duration-300">
+                        <i data-lucide="file-text" class="w-7 h-7 text-orange-400"></i>
+                    </div>
+                    <h3 class="text-lg font-medium mb-3">MS Office Solutions</h3>
+                    <p class="text-sm text-neutral-500 font-light leading-relaxed mb-6">Professional documents, spreadsheets, and presentations for business and academic needs.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-[10px] px-2 py-1 rounded-md bg-white/5 text-neutral-400">Word</span>
+                        <span class="text-[10px] px-2 py-1 rounded-md bg-white/5 text-neutral-400">Excel</span>
+                        <span class="text-[10px] px-2 py-1 rounded-md bg-white/5 text-neutral-400">PowerPoint</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Divider -->
+    <div class="section-divider max-w-7xl mx-auto"></div>
+
+    <!-- ===== PROJECTS SECTION ===== -->
+    <section id="projects" class="py-24 md:py-32 px-6 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="scroll-anim mb-16 text-center">
+                <span class="text-[10px] font-medium uppercase tracking-[0.2em] text-blue-400 mb-4 block">My Work</span>
+                <h2 class="text-4xl md:text-5xl font-medium tracking-tight">
+                    Featured <span class="gradient-text">Projects</span>
+                </h2>
+                <p class="text-neutral-500 mt-4 max-w-lg mx-auto text-sm font-light">Here are some of my recent projects that showcase my skills in web development and digital design.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Project 1 -->
+                <div class="scroll-anim glass-card rounded-2xl overflow-hidden group">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://picsum.photos/seed/portfolio-web1/600/400.jpg" alt="Project" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-80 group-hover:opacity-100">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-transparent"></div>
+                        <div class="absolute top-4 right-4 flex gap-2">
+                            <span class="px-2.5 py-1 rounded-full text-[10px] font-medium bg-blue-500/20 text-blue-400 backdrop-blur-sm border border-blue-500/20">Web Dev</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-medium mb-2">Business Landing Page</h3>
+                        <p class="text-sm text-neutral-500 font-light leading-relaxed mb-4">A modern, responsive landing page designed for a local business with contact form and service showcase.</p>
+                        <div class="flex items-center gap-3">
+                            <a href="#" class="inline-flex items-center gap-1.5 text-xs text-blue-400 hover:text-blue-300 transition-colors">
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Live Demo
+                            </a>
+                            <a href="#" class="inline-flex items-center gap-1.5 text-xs text-neutral-400 hover:text-white transition-colors">
+                                <i data-lucide="github" class="w-3.5 h-3.5"></i> Code
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="scroll-anim glass-card rounded-2xl overflow-hidden group">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://picsum.photos/seed/portfolio-marketing2/600/400.jpg" alt="Project" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-80 group-hover:opacity-100">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-transparent"></div>
+                        <div class="absolute top-4 right-4 flex gap-2">
+                            <span class="px-2.5 py-1 rounded-full text-[10px] font-medium bg-green-500/20 text-green-400 backdrop-blur-sm border border-green-500/20">Marketing</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-medium mb-2">Social Media Campaign</h3>
+                        <p class="text-sm text-neutral-500 font-light leading-relaxed mb-4">Complete social media marketing campaign including content creation, scheduling, and analytics tracking.</p>
+                        <div class="flex items-center gap-3">
+                            <a href="#" class="inline-flex items-center gap-1.5 text-xs text-blue-400 hover:text-blue-300 transition-colors">
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i> View Case
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="scroll-anim glass-card rounded-2xl overflow-hidden group">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://picsum.photos/seed/portfolio-design3/600/400.jpg" alt="Project" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-80 group-hover:opacity-100">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-transparent"></div>
+                        <div class="absolute top-4 right-4 flex gap-2">
+                            <span class="px-2.5 py-1 rounded-full text-[10px] font-medium bg-purple-500/20 text-purple-400 backdrop-blur-sm border border-purple-500/20">Design</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-medium mb-2">Brand Identity Design</h3>
+                        <p class="text-sm text-neutral-500 font-light leading-relaxed mb-4">Complete brand identity package including logo, color palette, social media templates, and business cards.</p>
+                        <div class="flex items-center gap-3">
+                            <a href="#" class="inline-flex items-center gap-1.5 text-xs text-blue-400 hover:text-blue-300 transition-colors">
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i> View Designs
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- More projects CTA -->
+            <div class="scroll-anim text-center mt-12">
+                <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3 glass rounded-full text-sm text-neutral-300 hover:text-white hover:bg-white/5 transition-all duration-300">
+                    Want to see more? Let's talk
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Divider -->
+    <div class="section-divider max-w-7xl mx-auto"></div>
+
+    <!-- ===== CONTACT SECTION ===== -->
+    <section id="contact" class="py-24 md:py-32 px-6 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="scroll-anim mb-16 text-center">
+                <span class="text-[10px] font-medium uppercase tracking-[0.2em] text-blue-400 mb-4 block">Get In Touch</span>
+                <h2 class="text-4xl md:text-5xl font-medium tracking-tight">
+                    Let's Work <span class="gradient-text">Together</span>
+                </h2>
+                <p class="text-neutral-500 mt-4 max-w-lg mx-auto text-sm font-light">Have a project in mind or need any service? Feel free to reach out. I'd love to hear from you.</p>
+            </div>
+
+            <div class="grid md:grid-cols-5 gap-8 max-w-5xl mx-auto">
+                <!-- Contact Info -->
+                <div class="md:col-span-2 space-y-4">
+                    <a href="mailto:ranaamanali350@gmail.com" class="scroll-anim glass-card rounded-2xl p-5 flex items-center gap-4 group block">
+                        <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center shrink-0 group-hover:bg-blue-500/20 transition-colors">
+                            <i data-lucide="mail" class="w-5 h-5 text-blue-400"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-[10px] text-neutral-600 uppercase tracking-wider mb-0.5">Email</p>
+                            <p class="text-sm text-neutral-300 truncate">ranaamanali350@gmail.com</p>
+                        </div>
+                    </a>
+                    <a href="tel:0312624276" class="scroll-anim glass-card rounded-2xl p-5 flex items-center gap-4 group block">
+                        <div class="w-12 h-12 rounded-xl bg-green-500/10 flex items-center justify-center shrink-0 group-hover:bg-green-500/20 transition-colors">
+                            <i data-lucide="phone" class="w-5 h-5 text-green-400"></i>
+                        </div>
+                        <div>
+                            <p class="text-[10px] text-neutral-600 uppercase tracking-wider mb-0.5">Phone</p>
+                            <p class="text-sm text-neutral-300">0312-624276</p>
+                        </div>
+                    </a>
+                    <div class="scroll-anim glass-card rounded-2xl p-5 flex items-center gap-4 group">
+                        <div class="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center shrink-0 group-hover:bg-purple-500/20 transition-colors">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-purple-400"></i>
+                        </div>
+                        <div>
+                            <p class="text-[10px] text-neutral-600 uppercase tracking-wider mb-0.5">Location</p>
+                            <p class="text-sm text-neutral-300">Pakistan</p>
+                        </div>
+                    </div>
+                    <div class="scroll-anim glass-card rounded-2xl p-5 flex items-center gap-4 group">
+                        <div class="w-12 h-12 rounded-xl bg-yellow-500/10 flex items-center justify-center shrink-0 group-hover:bg-yellow-500/20 transition-colors">
+                            <i data-lucide="clock" class="w-5 h-5 text-yellow-400"></i>
+                        </div>
+                        <div>
+                            <p class="text-[10px] text-neutral-600 uppercase tracking-wider mb-0.5">Availability</p>
+                            <p class="text-sm text-neutral-300">Open to projects</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="md:col-span-3">
+                    <form id="contactForm" class="scroll-anim glass-card rounded-2xl p-8 space-y-5">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="text-[10px] text-neutral-500 uppercase tracking-wider mb-2 block">Name</label>
+                                <input type="text" id="formName" required placeholder="Your name" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-blue-500/50 focus:bg-white/[0.07] transition-all duration-300">
+                            </div>
+                            <div>
+                                <label class="text-[10px] text-neutral-500 uppercase tracking-wider mb-2 block">Email</label>
+                                <input type="email" id="formEmail" required placeholder="your@email.com" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-blue-500/50 focus:bg-white/[0.07] transition-all duration-300">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="text-[10px] text-neutral-500 uppercase tracking-wider mb-2 block">Subject</label>
+                            <input type="text" id="formSubject" required placeholder="What's this about?" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-blue-500/50 focus:bg-white/[0.07] transition-all duration-300">
+                        </div>
+                        <div>
+                            <label class="text-[10px] text-neutral-500 uppercase tracking-wider mb-2 block">Message</label>
+                            <textarea id="formMessage" required rows="4" placeholder="Tell me about your project..." class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-blue-500/50 focus:bg-white/[0.07] transition-all duration-300 resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-3.5 bg-blue-600 hover:bg-blue-500 text-white text-sm font-medium rounded-xl transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/25 flex items-center justify-center gap-2">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="border-t border-white/5 py-12 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-3">
+                    <span class="text-lg font-semibold gradient-text">A</span><span class="text-white font-medium">Aman Ali Rana</span>
+                </div>
+                <div class="flex items-center gap-6">
+                    <a href="mailto:ranaamanali350@gmail.com" class="text-neutral-500 hover:text-blue-400 transition-colors"><i data-lucide="mail" class="w-4 h-4"></i></a>
+                    <a href="tel:0312624276" class="text-neutral-500 hover:text-blue-400 transition-colors"><i data-lucide="phone" class="w-4 h-4"></i></a>
+                    <a href="#" class="text-neutral-500 hover:text-blue-400 transition-colors"><i data-lucide="github" class="w-4 h-4"></i></a>
+                    <a href="#" class="text-neutral-500 hover:text-blue-400 transition-colors"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+                    <a href="#" class="text-neutral-500 hover:text-blue-400 transition-colors"><i data-lucide="linkedin" class="w-4 h-4"></i></a>
+                </div>
+                <p class="text-xs text-neutral-600">© 2025 Aman Ali Rana. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast fixed bottom-6 right-6 z-50 glass rounded-2xl px-6 py-4 flex items-center gap-3 max-w-sm">
+        <div class="w-8 h-8 rounded-full bg-green-500/20 flex items-center justify-center shrink-0">
+            <i data-lucide="check" class="w-4 h-4 text-green-400"></i>
+        </div>
+        <div>
+            <p class="text-sm font-medium text-white">Message Sent!</p>
+            <p class="text-xs text-neutral-400">Thanks for reaching out. I'll reply soon.</p>
+        </div>
+    </div>
+
+    <!-- Back to Top -->
+    <button id="backToTop" class="fixed bottom-6 left-6 z-50 w-10 h-10 rounded-full glass flex items-center justify-center text-neutral-400 hover:text-white hover:border-blue-500/30 transition-all duration-300 opacity-0 translate-y-4 pointer-events-none">
+        <i data-lucide="chevron-up" class="w-5 h-5"></i>
+    </button>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // ===== NAVBAR SCROLL EFFECT =====
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('glass');
+                navbar.style.borderBottom = '1px solid rgba(255,255,255,0.05)';
+            } else {
+                navbar.classList.remove('glass');
+                navbar.style.borderBottom = 'none';
+            }
+        });
+
+        // ===== MOBILE MENU =====
+        const menuToggle = document.getElementById('menuToggle');
+        const menuClose = document.getElementById('menuClose');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuOverlay = document.getElementById('menuOverlay');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function openMenu() {
+            mobileMenu.classList.add('open');
+            menuOverlay.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeMenu() {
+            mobileMenu.classList.remove('open');
+            menuOverlay.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        menuToggle.addEventListener('click', openMenu);
+        menuClose.addEventListener('click', closeMenu);
+        menuOverlay.addEventListener('click', closeMenu);
+        mobileLinks.forEach(link => link.addEventListener('click', closeMenu));
+
+        // ===== SCROLL ANIMATIONS =====
+        const scrollElements = document.querySelectorAll('.scroll-anim');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('animate-fade-up');
+                        entry.target.style.opacity = '1';
+                    }, index * 100);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        scrollElements.forEach(el => {
+            el.style.opacity = '0';
+            observer.observe(el);
+        });
+
+        // ===== SKILL BAR ANIMATION =====
+        const skillBars = document.querySelectorAll('.skill-bar-fill');
+        const skillObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const width = entry.target.getAttribute('data-width');
+                    entry.target.style.width = width;
+                    entry.target.classList.add('active');
+                    skillObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        skillBars.forEach(bar => skillObserver.observe(bar));
+
+        // ===== COUNTER ANIMATION =====
+        const counters = document.querySelectorAll('.counter');
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = parseInt(entry.target.getAttribute('data-target'));
+                    let current = 0;
+                    const increment = target / 40;
+                    const timer = setInterval(() => {
+                        current += increment;
+                        if (current >= target) {
+                            entry.target.textContent = target + '+';
+                            clearInterval(timer);
+                        } else {
+                            entry.target.textContent = Math.floor(current) + '+';
+                        }
+                    }, 40);
+                    counterObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        counters.forEach(counter => counterObserver.observe(counter));
+
+        // ===== ACTIVE NAV LINK =====
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('active', 'text-white');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active', 'text-white');
+                }
+            });
+        });
+
+        // ===== CONTACT FORM =====
+        const contactForm = document.getElementById('contactForm');
+        const toast = document.getElementById('toast');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById('formName').value;
+            const email = document.getElementById('formEmail').value;
+            const subject = document.getElementById('formSubject').value;
+            const message = document.getElementById('formMessage').value;
+
+            // Construct mailto link
+            const mailtoLink = `mailto:ranaamanali350@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`)}`;
+            
+            window.location.href = mailtoLink;
+
+            // Show toast
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 4000);
+
+            // Reset form
+            contactForm.reset();
+        });
+
+        // ===== BACK TO TOP =====
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                backToTop.style.opacity = '1';
+                backToTop.style.transform = 'translateY(0)';
+                backToTop.style.pointerEvents = 'auto';
+            } else {
+                backToTop.style.opacity = '0';
+                backToTop.style.transform = 'translateY(16px)';
+                backToTop.style.pointerEvents = 'none';
+            }
+        });
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // ===== SMOOTH SCROLL FOR ALL ANCHOR LINKS =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
